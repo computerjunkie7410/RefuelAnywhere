@@ -11,4 +11,4 @@ if (!$SharedToolsPath) {
 }
 $builder = Join-Path $SharedToolsPath 'Build-CleanMod.ps1'
 if (!(Test-Path -LiteralPath $builder -PathType Leaf)) { throw 'Shared clean-build driver is missing; provide -SharedToolsPath' }
-& $builder -ModPath $modRoot -PackageVerifier (Join-Path $PSScriptRoot 'Verify-Package.ps1') -EnginePath $EnginePath -GamePath $GamePath
+& $builder -ModPath $modRoot -PackageVerifier (Join-Path $PSScriptRoot 'Verify-Package.ps1') -EnginePath $EnginePath -GamePath $GamePath -PakRulesPath (Join-Path $PSScriptRoot 'PackageRules.ini')
